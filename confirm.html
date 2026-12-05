@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+	<!--
+		CIS213 Unit 3, guided practice 1
+		author: Sahr Lamin
+		date:11/26/2022
+	-->
+	
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<title>Sahr Lamin, Confirmation </title>
+	<style>
+		body {
+			text-align: center;
+		}
+		
+		#closeB {
+			display: inline-block;
+			background: green;
+			color: white;
+			font-size: 10pt;
+			padding: 5px;
+		}
+			#closeB:hover {
+				cursor: default;
+			}
+		</style>
+	</head>
+<body>
+	<p> Your address has been update</p>
+	<p id="closeB">Close</p>
+	<script>
+		function closeWindow() {
+			window.close();
+		}
+		
+		function createEventListener() {
+			var submitButton = document.getElementById("closeB");
+			if (submitButton.addEventListener) {
+				submitButton.addEventListener("click", closeWindow, false);
+			}
+			else if (submitButton.attachEvent) {
+				submitButton.attachEvent("onclick", closeWindow);
+			}
+		}
+		
+		if (window.addEventListener) {
+			window.addEventListener("load", createEventListener, false);
+		}
+		else if (window.attachEvent) {
+			window.attachEvent("onload", createEventListener);
+		}
+	</script>
+</body>
+</html>
